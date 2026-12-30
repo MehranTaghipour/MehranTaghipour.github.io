@@ -1,0 +1,15 @@
+mni-brain.jpg, mni-grey.jpg, mni-slice.jpg and mni-warps.jpg are derived from the ICBM 2009a Nonlinear Symmetric
+(MNI152) atlas, as packaged by the nilearn project. feature-1.png to feature-11.png were computed from it.
+Changes: cropped, contrast adjusted, warped and rearranged as image tiles.
+Source: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+
+Copyright (C) 1993-2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute,
+McGill University. Permission to use, copy, modify, and distribute this software and its documentation
+for any purpose and without fee is hereby granted, provided that the above copyright notice appear in
+all copies. The authors and McGill University make no representations about the suitability of this
+software for any purpose. It is provided "as is" without express or implied warranty. The authors are
+not responsible for any data loss, equipment damage, property loss, or injury to subjects or patients
+resulting from the use or misuse of this software package.
+
+Reference: V. Fonov, A. C. Evans, R. C. McKinstry, C. R. Almli, D. L. Collins. Unbiased nonlinear
+average age-appropriate brain templates from birth to adulthood. NeuroImage 47, S102, 2009.

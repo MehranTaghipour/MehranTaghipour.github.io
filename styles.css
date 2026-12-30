@@ -211,3 +211,77 @@ button.btn:disabled{opacity:.65;cursor:default}
 .trio img{width:100%;aspect-ratio:6/5;object-fit:contain;padding:6px}
 .pair figcaption,.trio figcaption{grid-column:1/-1;margin-top:0}
 @media(max-width:700px){.pair,.trio{grid-template-columns:minmax(0,1fr)}}
+
+/* Alzheimer's page: brain viewer, method steps, test results */
+.slices{display:grid;grid-template-columns:187fr 151fr 151fr;gap:12px 20px;align-items:end;padding:20px;background:#000;color:#e9eefa;border-radius:8px}
+.slices>div{min-width:0}
+.demo:has(.slices) figcaption{margin-top:12px}
+.demo .slices canvas{background:#000;cursor:crosshair;border-radius:0}
+.slices label{display:block;font-size:.9rem;margin-top:10px}
+.slices input{display:block;width:100%;margin:6px 0 0;accent-color:#ff8a66}
+.flow{list-style:none;margin:20px 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px}
+.flow b{display:block;font-size:1.7rem;font-weight:680;letter-spacing:-.02em;line-height:1.2}
+.flow svg{display:block;width:100%;max-width:200px;height:56px;margin-bottom:12px;fill:var(--accent)}
+.flow li{line-height:1.5}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin:20px 0 12px}
+.tests h3{font-size:1.05rem;line-height:1.35;margin:0}
+.tests b{display:block;font-size:1.7rem;font-weight:680;letter-spacing:-.02em}
+.tests p{margin:12px 0 0;font-size:.95rem;line-height:1.45}
+.dots{display:block;height:12px;width:calc(var(--n)*12px);margin-top:6px;background:radial-gradient(circle,var(--accent) 4.4px,transparent 5px) 0 0/12px 12px}
+.dots.wrong{background-image:radial-gradient(circle,transparent 2.4px,var(--hot) 3px,var(--hot) 4.6px,transparent 5.2px)}
+.dotrow{display:flex}
+.curve{max-width:540px;margin:24px 0}
+.curve figcaption{margin-top:10px}
+.curve svg{display:block;width:100%;height:auto;font-size:13px;fill:var(--mute)}
+.curve .hit{fill:transparent}
+.curve g:hover .dot{r:7px}
+.curve details{margin-top:8px;font-size:.95rem}
+@media(max-width:800px){
+  .slices{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}
+  .slices>div:first-child{grid-column:1/-1}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow b{font-size:1.35rem}
+  .tests{grid-template-columns:minmax(0,1fr)}
+}
+
+/* image feature builder */
+.after{max-width:70ch;margin:8px 0 0}
+.making{display:grid;grid-template-columns:minmax(0,200px) minmax(0,240px) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:22px}
+.making p{margin:14px 0 0;font-size:.95rem;line-height:1.45;color:var(--mute)}
+.making b{display:block;color:var(--ink)}
+.window{overflow:hidden;border-radius:8px;background:#000;aspect-ratio:151/187}
+.window img{display:block;height:100%;width:1100%;max-width:none;transform:translateX(calc(var(--k,0)*-100%/11))}
+.tile{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;border-radius:4px}
+.stack{position:relative;height:230px;perspective:1100px;max-width:460px}
+.sheet{position:absolute;left:calc(var(--i)*(100% - 130px)/10);bottom:14px;width:150px;height:150px;padding:0;border:0;background:none;cursor:pointer;transform:rotateY(52deg);transition:transform .25s}
+.sheet img{display:block;width:100%;height:100%;image-rendering:pixelated;box-shadow:0 0 0 1px var(--bg)}
+.sheet:hover{transform:rotateY(52deg) translateY(-8px)}
+.sheet[aria-pressed=true]{transform:rotateY(52deg) translateY(-34px)}
+.sheet[aria-pressed=true] img{box-shadow:0 0 0 3px var(--hot)}
+.maker .control{max-width:460px}
+
+/* network diagrams */
+.netfig{margin:16px 0 44px}
+.results+.real{margin-top:36px}
+.netfig .scroll+.scroll{margin-top:18px}
+.netfig figcaption{max-width:75ch;margin-top:10px}
+.net{display:block;font-size:12.5px;fill:var(--mute);max-width:none}
+.net .nm{font-size:14px;font-weight:600;fill:var(--ink)}
+.net .in{font-size:14px;font-weight:600;fill:var(--on)}
+.net .nc{fill:var(--accent)}.net .na{fill:var(--nethot)}.net .nf{fill:var(--mute)}.net .no{fill:var(--ink)}.net .nk{fill:var(--ink)}
+.net .no+.in,.net .no~.in{fill:var(--on)}
+.net .lit{fill:#fff;opacity:.3}.net .shade{fill:#000;opacity:.25}
+.net .arrow{stroke:var(--mute);stroke-width:1.6}
+.net marker path{fill:var(--mute)}
+.net .soft{fill:var(--panel)}
+.net .line{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.net .thin{stroke-width:1.5;stroke:var(--accent)}
+.net .find{fill:none;stroke:var(--hot);stroke-width:2.5}.net .none{display:none}
+.net .edge{fill:none;stroke:var(--bg);stroke-width:1}
+:root{--nethot:#b83d1b}
+.key{display:block;margin-bottom:6px;color:var(--ink)}
+.key i{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin:0 .35em 0 1em;vertical-align:-.05em}
+.key i:first-child{margin-left:0}
+.kc{background:var(--accent)}.ka{background:var(--nethot)}.kf{background:var(--mute)}
+@media(prefers-color-scheme:dark){:root{--nethot:#ff8761}}
+@media(max-width:800px){.making{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.making>div:last-child{grid-column:1/-1}.sheet{width:120px;height:120px;left:calc(var(--i)*(100% - 105px)/10)}.stack{height:185px}}
