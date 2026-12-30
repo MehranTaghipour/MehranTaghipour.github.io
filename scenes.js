@@ -118,7 +118,7 @@
         }
       };
     },
-    // The people behind the numbers: 5 PhD theses in the inner ring and 20 MSc theses in the outer ring.
+    // The people behind the numbers: 7 PhD projects in the inner ring and about 20 MSc projects in the outer ring.
     people() {
       return (c, w, h, t, p) => {
         const cx = w / 2, cy = h / 2, r = Math.max(70, Math.min(w * 0.4, h * 0.42));
@@ -127,7 +127,7 @@
           c.strokeStyle = near ? hot : line(0.3); c.lineWidth = near ? 3 : 1.2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(x, y); c.stroke();
           c.fillStyle = near ? hot : line(n < 10 ? 1 : 0.7); c.beginPath(); c.arc(x, y, size, 0, TAU); c.fill();
         } };
-        ring(20, r, r * 0.05, 0.05); ring(5, r * 0.55, r * 0.1, -0.09);
+        ring(20, r, r * 0.05, 0.05); ring(7, r * 0.55, r * 0.1, -0.09);
         c.fillStyle = hot; c.beginPath(); c.arc(cx, cy, r * 0.17, 0, TAU); c.fill();
       };
     },
