@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a driver’s facial expression | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="A lightweight attention network that recognises a driver’s facial expression, even when part of the face is hidden.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/facial-expression.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading a driver’s facial expression">
+<meta property="og:description" content="A lightweight attention network that recognises a driver’s facial expression, even when part of the face is hidden.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/facial-expression.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>Reading a driver’s facial expression</h1>
+<p class="meta">Published 2025</p>
+<p class="lede">Fear or anger can affect how someone drives. A camera in the car could notice, but faces turn away, light changes and hands cover the mouth. We designed a small neural network that copes with this.</p>
+
+<dl class="results"><div><dt>Accuracy on images of drivers in a car</dt><dd>98.8%</dd></div><div><dt>Size of the model in memory</dt><dd>2.3 MB</dd></div><div><dt>Datasets used in testing</dt><dd>3</dd></div></dl>
+
+<div class="split">
+<div>
+<section><h2>The idea</h2><p>Not every part of a face matters equally. Disgust shows in the nose and upper lip; anger shows in the brow and eyelids. The network learns which regions and features to attend to, and ignores the rest.</p><p>It uses two attention blocks. One weighs the feature channels. The other combines this with an encoder-decoder that looks at regions of the face.</p></section>
+<section><h2>What the attention adds</h2><p>We removed parts of the network to see what each one contributed. These are the results for the simplest version and the full one.</p><div class="scroll"><table class="cases"><thead><tr><th scope="col">Dataset</th><th scope="col">Simplest version</th><th scope="col">Full network</th></tr></thead><tbody><tr><td>KMU-FED: drivers in a car</td><td>86.01%</td><td>98.80%</td></tr><tr><td>RAF-DB: faces from the internet</td><td>77.07%</td><td>85.06%</td></tr><tr><td>FER-2013: small greyscale images</td><td>65.74%</td><td>75.30%</td></tr></tbody></table></div></section>
+<section><h2>Small enough for a car</h2><p>In our comparison, larger networks had about six times as many parameters or more. The model was also faster per image than the networks we compared, on both CPU and GPU.</p></section>
+<section><h2>Limits</h2><p>The driver dataset is small, with 1,106 images, so 98.8% is not a promise for the open road. On faces from the internet, some larger networks were more accurate.</p><p>Fear is still confused with sadness and surprise at times, and an expression does not prove what a person feels.</p></section>
+<section><h2>Publications</h2><ul class="plain"><li><a href="https://doi.org/10.1016/j.ins.2024.121658">Driver’s facial expression recognition by using deep local and global features</a><small>Information Sciences, 2025. Corresponding author</small></li><li><a href="https://doi.org/10.22061/jecei.2024.10512.717">Facial expression recognition through optimal filter design using a metaheuristic kidney algorithm</a><small>Journal of Electrical and Computer Engineering Innovations, 2024. Co-author</small></li></ul></section>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Co-author and corresponding author</dd></div><div><dt>Partners</dt><dd>University of Tehran, University of Birjand and London South Bank University</dd></div><div><dt>Methods</dt><dd>Convolutional neural networks, channel and region attention, data augmentation</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="alzheimers.html">Next: Early signs of Alzheimer’s disease in 3D MRI</a></nav>
+</main>
+</body>
+</html>

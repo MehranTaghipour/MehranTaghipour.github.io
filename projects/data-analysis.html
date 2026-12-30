@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data analysis, from blood cells to superconductors | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="Prediction and classification from measured data in biology, energy, farming and engineering, with a live model-tuning demo.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/data-analysis.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Data analysis, from blood cells to superconductors">
+<meta property="og:description" content="Prediction and classification from measured data in biology, energy, farming and engineering, with a live model-tuning demo.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/data-analysis.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>Data analysis, from blood cells to superconductors</h1>
+<p class="meta">Research projects, 2013 to 2025</p>
+<p class="lede">Many of my projects start with a table of measurements, not an image. The questions differ, but the work is similar: clean the data, choose the features, tune a model and check it on data it has not seen.</p>
+<figure class="demo">
+  <div class="bench">
+    <canvas id="land" class="plainview" width="720" height="720" role="img" aria-label="Map of model error for each pair of settings, with the swarm moving over it"></canvas>
+    <div>
+      <p id="state" class="verdict"></p>
+      <p id="detail"></p>
+      <canvas id="curve" class="plainview" width="720" height="300" role="img" aria-label="Measurements and the model’s fitted curve"></canvas>
+      <p class="actions"><button id="tune" class="btn" type="button">Tune the model</button><button id="next" class="link" type="button">New data</button></p>
+      <div class="scroll"><table class="cases"><thead><tr><th scope="col">Model</th><th scope="col">Error in tuning</th><th scope="col">Error on new data</th></tr></thead><tbody><tr id="row-start"><td>Untuned</td><td></td><td></td></tr><tr id="row-swarm"><td>Swarm</td><td></td><td></td></tr><tr id="row-grid"><td>Grid</td><td></td><td></td></tr></tbody></table></div>
+    </div>
+  </div>
+  <figcaption>A model with two settings: how flexible the curve is (left to right) and how much it is smoothed (bottom to top). Darker areas mean a lower error. Particle swarm optimisation sends out 12 particles that share what they find; they cannot see the map. A plain grid search with the same number of trials often does as well, so it is worth comparing the two. All data are synthetic.</figcaption>
+</figure>
+<h2 class="real">Results from the studies</h2>
+<dl class="results"><div><dt>Blood cells in the largest dataset</dt><dd>335,916</dd></div><div><dt>Accuracy across 12 types of immune cell</dt><dd>98.3%</dd></div><div><dt>Accuracy when grading dried fruit</dt><dd>98.8%</dd></div></dl>
+
+<div class="split">
+<div>
+<section><h2>Naming cells from their genes</h2><p>A blood sample holds many kinds of immune cell, and some are rare. We trained a model to name 12 types from their gene activity, using public data from four studies. Particle swarm optimisation tuned the model, which was CatBoost.</p><table class="bars"><caption>Accuracy on test data</caption><tbody><tr><th scope="row">CatBoost, tuned by swarm</th><td><span style="--v:59%"></span>98.32%</td></tr><tr><th scope="row">CatBoost, tuned by grid</th><td><span style="--v:59%"></span>98.21%</td></tr><tr><th scope="row">CatBoost, default settings</th><td><span style="--v:59%"></span>97.79%</td></tr><tr><th scope="row">Logistic regression</th><td><span style="--v:59%"></span>97.66%</td></tr></tbody></table><p>The gain from tuning is small, and a simple model comes close. The test sets also differed in size, so small gaps should be read with care. The model still needs tests on other tissues.</p></section>
+<section><h2>Predicting heat in superconductors</h2><p>Superconducting tape loses a little energy when the current changes. Designers need to know how much, because the heat must be cooled. Calculating it for distorted currents is slow.</p><p>We compared six regression models that predict the loss. A radial basis function network did best. The work was led by Mohammad Yazdani-Asrami at the University of Strathclyde.</p></section>
+<section><h2>Grading fruit by price</h2><p>Jujube farmers often sell a mixed crop at one average price. We measured colour, shape, texture, wrinkles and defects from photographs, then selected the most useful features. A decision tree sorted the fruit into price groups with 98.8% accuracy.</p></section>
+<section><h2>Materials and machining</h2><p>Earlier studies used neural networks to predict how liquid behaves on coated metal, and to choose cutting conditions that balance surface finish, tool life and force.</p></section>
+<section><h2>Publications</h2><ul class="plain"><li><a href="https://doi.org/10.1007/s13721-025-00626-x">Hybrid optimized PSO-CatBoost framework for high-accuracy cell-type classification and identification in single-cell RNA-Seq data</a><small>Network Modeling Analysis in Health Informatics and Bioinformatics, 2025. Co-author</small></li><li><a href="https://doi.org/10.48550/arXiv.2111.00112">Classification of jujube fruit based on several pricing factors using machine learning methods</a><small>arXiv preprint, 2021. Co-author</small></li><li><a href="https://doi.org/10.1109/ACCESS.2020.3037685">Prediction of Nonsinusoidal AC Loss of Superconducting Tapes Using Artificial Intelligence-Based Models</a><small>IEEE Access, 2020. Co-author</small></li><li><a href="https://doi.org/10.1016/j.susc.2017.10.019">Predicting wettability behavior of fluorosilica coated metal surface using optimum neural network</a><small>Surface Science, 2018. First author</small></li><li><a href="https://doi.org/10.1007/s12206-013-0327-0">Application of artificial neural network and optimization algorithms for optimizing surface roughness, tool life and cutting forces in turning operation</a><small>Journal of Mechanical Science and Technology, 2013. Co-author</small></li></ul></section>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Modelling, optimisation and evaluation</dd></div><div><dt>Data</dt><dd>Gene expression, simulations, photographs, laboratory measurements</dd></div><div><dt>Methods</dt><dd>CatBoost, neural networks, decision trees, feature selection, cross-validation</dd></div><div><dt>Optimisers</dt><dd>Particle swarm, compared with grid, random and Bayesian search</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="ml-optimisation.html">Next: A platform for optimising ML experiments</a></nav>
+</main>
+<script src="demo-kit.js" defer></script>
+<script src="tuning-demo.js" defer></script>
+</body>
+</html>

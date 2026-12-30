@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMs &amp; AI Agents | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="I build AI assistants that call tools and search documents, and I test where they go wrong.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/skills/llms-and-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLMs &amp; AI Agents">
+<meta property="og:description" content="I build AI assistants that call tools and search documents, and I test where they go wrong.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/skills/llms-and-agents.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>LLMs &amp; AI Agents</h1>
+<p class="lede">I built a research assistant that runs on a local language model, calls tools, searches documents and checks its own claims. The most useful part was finding out where the checks fail.</p>
+<div class="demo"><canvas class="scene" data-scene="evidence" aria-hidden="true"></canvas></div>
+<dl class="results"><div><dt>Test answers passed by the first version’s checks</dt><dd>10 of 10</dd></div><div><dt>Newly worded unsupported claims caught later</dt><dd>0 of 8</dd></div></dl>
+<section id="work">
+  <h2>Projects</h2>
+  <article class="project" id="researchpilot">
+    <div class="head"><h3><a href="../projects/researchpilot.html">ResearchPilot, an assistant that must show its evidence</a></h3><p class="meta">Independent project, 2026 to present</p></div>
+    <p>A local AI research assistant that checks its claims against the source, and what I learned when new tests broke it. Try the live demo.</p>
+    <p class="key"><b>0 of 8</b> newly worded unsupported claims caught, the weakness the next version targets</p>
+  </article>
+</section>
+<div class="split">
+<div>
+<section><h2>Why I show the failure</h2><p>The assistant passed every case in its first test set. I then wrote new cases, and its rules missed all eight unsupported claims in them.</p><p>That result shaped the next version, which will compare each claim with the evidence instead of matching patterns of words.</p></section>
+</div>
+<dl class="facts"><div><dt>Methods</dt><dd>Retrieval-augmented generation, tool calling, guardrails, adversarial evaluation</dd></div><div><dt>Tools</dt><dd>Python, Qwen3 8B, Ollama, vector embeddings, automated tests</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Skills"><a href="../index.html#skills">All skills</a><a href="data-science.html">Next: Data Science &amp; Optimisation</a></nav>
+</main>
+<script src="../scenes.js" defer></script>
+</body>
+</html>

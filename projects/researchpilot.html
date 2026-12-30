@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchPilot, an assistant that must show its evidence | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="A local AI research assistant that checks its claims against the source, and what I learned when new tests broke it.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/researchpilot.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ResearchPilot, an assistant that must show its evidence">
+<meta property="og:description" content="A local AI research assistant that checks its claims against the source, and what I learned when new tests broke it.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/researchpilot.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>ResearchPilot, an assistant that must show its evidence</h1>
+<p class="meta">Independent project, 2026 to present</p>
+<p class="lede">Language models can state wrong results with confidence, which is dangerous in research. ResearchPilot helps to analyse optimisation experiments, and it has to back up what it says.</p>
+<figure class="demo guard">
+  <div class="presets" role="group" aria-label="Example answers">
+    <button type="button" data-preset="careful">Careful answer</button>
+    <button type="button" data-preset="number">Wrong number</button>
+    <button type="button" data-preset="source">Invented source</button>
+    <button type="button" data-preset="claim">Unsupported claim</button>
+    <button type="button" data-preset="reworded">Same claim, reworded</button>
+  </div>
+  <div class="bench">
+    <div>
+      <label for="answer">The assistant’s answer. Edit it and try to fool the checks.</label>
+      <textarea id="answer" rows="6" spellcheck="false"></textarea>
+      <h2>Recorded evidence</h2>
+      <dl class="record"><div><dt>Initial best mean BR</dt><dd>0.942</dd></div><div><dt>Current best mean BR</dt><dd>0.871</dd></div><div><dt>Last improvement generation</dt><dd>12</dd></div><div><dt>Generations without improvement</dt><dd>4</dd></div><div><dt>Unique evaluations</dt><dd>320</dd></div><div><dt>Retrieved document</dt><dd>overview.md, chunk 3</dd></div></dl>
+    </div>
+    <div>
+      <p id="verdict" class="verdict" role="status"></p>
+      <ul id="checks" class="checks"></ul>
+      <p id="remark" class="note"></p>
+    </div>
+  </div>
+  <figcaption>Three of ResearchPilot’s checks, rewritten in JavaScript and running in your browser. There is no language model here: the answers are examples and the evidence is synthetic. BR is an error score for a genetic algorithm (GA) run, so lower is better.</figcaption>
+</figure>
+<h2 class="real">Results from testing</h2>
+<dl class="results"><div><dt>Original test cases handled correctly, up from 7 before the claim rules</dt><dd>10 of 10</dd></div><div><dt>Unsupported claims caught by the claim rules on newly worded sentences</dt><dd>0 of 8</dd></div></dl>
+
+<div class="split">
+<div>
+<section><h2>How it works</h2><p>The assistant retrieves research documents and calls Python tools that read experiment results and the progress of a genetic algorithm. That way its answers can rest on recorded results.</p></section>
+<section><h2>Checks</h2><p>Before an answer is accepted, the system validates its numbers against the evidence, checks its citations and applies rules for scientific claims. If a check fails, it may correct itself a limited number of times.</p></section>
+<section><h2>What testing showed</h2><p>With the claim rules added, the system handled all 10 of its original test cases. I then wrote 14 new sentences before running the rules on them: eight unsupported claims and six careful statements.</p><p>The rules left all six careful statements alone, but missed all eight unsupported claims. This table runs the same test in your browser. It covers the claim rules alone, not the other checks in the full system.</p>
+<div class="scroll"><table class="cases"><thead><tr><th scope="col">Sentence</th><th scope="col">Should</th><th scope="col">Result</th></tr></thead><tbody id="cases"></tbody></table></div>
+<p class="note">The numbers in the last sentence were replaced with synthetic ones.</p>
+<p>Matching patterns in text is not enough. The next version will assess each claim against the evidence itself.</p></section>
+
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>Runs</dt><dd>Locally, with Qwen3 8B and Ollama</dd></div><div><dt>Tools</dt><dd>Python, RAG, vector embeddings, tool calling, automated tests</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="pharmacy.html">Next: Counting medicines with computer vision</a></nav>
+</main>
+<script src="evidence-demo.js" defer></script>
+</body>
+</html>

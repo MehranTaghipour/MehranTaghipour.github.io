@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting medicines with computer vision | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="Finding, identifying and counting medicines on a pharmacy shelf from a photograph, with an interactive counting demo.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/pharmacy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Counting medicines with computer vision">
+<meta property="og:description" content="Finding, identifying and counting medicines on a pharmacy shelf from a photograph, with an interactive counting demo.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/pharmacy.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>Counting medicines with computer vision</h1>
+<p class="meta">University of Birjand, 2020 to 2022</p>
+<p class="lede">Stock control in pharmacies still relies heavily on manual work. I led a project that identifies and counts products from a photograph.</p>
+<figure class="demo">
+  <canvas id="shelf" class="plainview" width="900" height="560" role="img" aria-label="Synthetic pharmacy shelf with detection outlines drawn over the boxes"></canvas>
+  <div class="bench">
+    <div>
+      <p id="count" class="verdict"></p>
+      <p id="mistakes"></p>
+      <div class="control"><label for="confidence">Minimum confidence</label><input id="confidence" type="range" min="0.05" max="0.95" step="0.05" value="0.2"><output id="confidenceOut" for="confidence"></output></div>
+      <div class="control"><label for="overlap">Allowed overlap</label><input id="overlap" type="range" min="0.05" max="0.95" step="0.05" value="0.8"><output id="overlapOut" for="overlap"></output></div>
+      <p class="actions"><button id="next" class="btn" type="button">New shelf</button></p>
+    </div>
+    <table class="cases"><thead><tr><th scope="col">Product</th><th scope="col">On the shelf</th><th scope="col">Counted</th></tr></thead><tbody id="products"><tr><td>A</td><td></td><td></td></tr><tr><td>B</td><td></td><td></td></tr><tr><td>C</td><td></td><td></td></tr><tr><td>D</td><td></td><td></td></tr></tbody></table>
+  </div>
+  <figcaption>A detector suggests many outlines for each box, plus a few mistakes. Counting works only after weak and duplicate outlines are removed. Move the two sliders until every box is counted once. The shelf and the detections are synthetic; the filtering runs in your browser.</figcaption>
+</figure>
+<h2 class="real">Results from the real system</h2>
+<dl class="results"><div><dt>Product identification accuracy</dt><dd>98.84%</dd></div><div><dt>Counting accuracy</dt><dd>98%</dd></div><div><dt>Products, each photographed from five angles in two lighting conditions</dt><dd>40</dd></div></dl>
+
+<div class="split">
+<div>
+<section><h2>The data</h2><p>There were too few suitable datasets, so we made one. We took 400 photographs of 40 products and drew a box around every item.</p><p>Rotation, blur, noise, changes of light and overlapping boxes then expanded the set to more than 6,100 images. They stand in for the conditions of a busy pharmacy.</p></section>
+<section><h2>Approach</h2><p>The system uses Faster R-CNN with a ResNet-50 backbone to find, identify and count each product. We compared it with CNN, SVM, KNN, YOLOv5 and SSD.</p></section>
+<section><h2>In practice</h2><p>We built a Python application around the model and tried it in a real pharmacy. It can work with fixed or moving cameras.</p></section>
+<section><h2>Limits</h2><p>The images come from 40 products and 400 original photographs. A pharmacy stocks far more, so new products would need new photographs and training.</p></section>
+<section><h2>Publication</h2><ul class="plain"><li><a href="https://doi.org/10.1155/int/8883735">Enhancing Pharmacy Warehouse Management With Faster R-CNN for Accurate and Reliable Pharmaceutical Product Identification and Counting</a><small>International Journal of Intelligent Systems, 2025. Corresponding author</small></li></ul></section>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Project lead and corresponding author</dd></div><div><dt>Funding</dt><dd>About £35,000, secured as lead</dd></div><div><dt>Duration</dt><dd>Planned for 18 months, extended to 28</dd></div><div><dt>Team</dt><dd>Two PhD and three MSc researchers</dd></div><div><dt>Tools</dt><dd>Python, Faster R-CNN, ResNet-50</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="facial-expression.html">Next: Reading a driver’s facial expression</a></nav>
+</main>
+<script src="demo-kit.js" defer></script>
+<script src="shelf-demo.js" defer></script>
+</body>
+</html>

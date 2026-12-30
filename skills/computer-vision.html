@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Vision &amp; 3D | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="I build systems that detect, count, recognise and measure things in 2D and 3D images.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/skills/computer-vision.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Computer Vision &amp; 3D">
+<meta property="og:description" content="I build systems that detect, count, recognise and measure things in 2D and 3D images.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/skills/computer-vision.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>Computer Vision &amp; 3D</h1>
+<p class="lede">I build vision systems from the camera to the result, including calibration, data collection, detection and 3D reconstruction.</p>
+<div class="demo"><canvas class="scene" data-scene="scan" aria-hidden="true"></canvas></div>
+<dl class="results"><div><dt>Average 3D surface error on a test object</dt><dd>1.9 mm</dd></div><div><dt>Medicine identification accuracy</dt><dd>98.8%</dd></div><div><dt>Size of the driver expression model</dt><dd>2.3 MB</dd></div></dl>
+<section id="work">
+  <h2>Projects</h2>
+  <article class="project" id="3d-imaging">
+    <div class="head"><h3><a href="../projects/3d-imaging.html">A five-camera 3D scanner for live animals</a></h3><p class="meta">University of Surrey, 2021 to 2023</p></div>
+    <p>A low-cost rig of RGB-D cameras that captures a dog’s head in 3D in about a second, for veterinary health research. Try the live demo.</p>
+    <p class="key"><b>1.9 mm</b> average surface error on a test object</p>
+  </article>
+  <article class="project" id="pharmacy">
+    <div class="head"><h3><a href="../projects/pharmacy.html">Counting medicines with computer vision</a></h3><p class="meta">University of Birjand, 2020 to 2022</p></div>
+    <p>A system that identifies and counts pharmaceutical products from images, tested in a working pharmacy. Try the live demo.</p>
+    <p class="key"><b>98.8%</b> product identification accuracy</p>
+  </article>
+  <article class="project" id="facial-expression">
+    <div class="head"><h3><a href="../projects/facial-expression.html">Reading a driver’s facial expression</a></h3><p class="meta">Published 2025</p></div>
+    <p>A small attention network that recognises a driver’s expression, even when part of the face is hidden.</p>
+    <p class="key"><b>98.8%</b> accuracy on images of drivers</p>
+  </article>
+  <article class="project" id="palmprint">
+    <div class="head"><h3><a href="../projects/palmprint.html">Recognising people from low-resolution palmprints</a></h3><p class="meta">PhD supervision, 2016 to 2018</p></div>
+    <p>Deep learning that finds and verifies a palmprint, including from images taken with a mobile phone.</p>
+    <p class="key"><b>0.0125</b> equal error rate on the HKPU database</p>
+  </article>
+</section>
+<div class="split">
+<div>
+<section><h2>From camera to result</h2><p>At Surrey I chose and placed the cameras, designed the calibration object, wrote the capture software and built the 3D reconstruction.</p><p>For the pharmacy project we made our own dataset, then tested the finished application in a working pharmacy.</p></section>
+</div>
+<dl class="facts"><div><dt>Methods</dt><dd>Object detection, 3D reconstruction, camera calibration, attention networks, transfer learning</dd></div><div><dt>Tools</dt><dd>Python, PyTorch, OpenCV, Azure Kinect, ArUco markers</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Skills"><a href="../index.html#skills">All skills</a><a href="ml-engineering.html">Next: ML Engineering &amp; MLOps</a></nav>
+</main>
+<script src="../scenes.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A five-camera 3D scanner for live animals | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="A low-cost rig of RGB-D cameras that captures a dog’s head in 3D in about a second, for veterinary health research.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/3d-imaging.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A five-camera 3D scanner for live animals">
+<meta property="og:description" content="A low-cost rig of RGB-D cameras that captures a dog’s head in 3D in about a second, for veterinary health research.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/3d-imaging.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>A five-camera 3D scanner for live animals</h1>
+<p class="meta">University of Surrey, 2021 to 2023</p>
+<p class="lede">Some Cavalier King Charles spaniels inherit neurological disorders that may show in the shape of the head. Studying that shape needs an accurate 3D scan of an awake dog that will not stay still. I designed a portable five-camera system that captures one in about a second.</p>
+<figure class="demo">
+  <div class="panel">
+    <button id="run" class="btn" type="button">Calibrate the cameras</button>
+    <p class="reading"><b id="err"></b> average marker error</p>
+    <fieldset><legend>Show</legend>
+      <label><input type="radio" name="object" value="head" checked> Dog head</label>
+      <label><input type="radio" name="object" value="target"> Calibration object</label>
+    </fieldset>
+    <label><input type="checkbox" id="tint" checked> Colour by camera</label>
+  </div>
+  <canvas id="scan" width="900" height="540" tabindex="0" role="img" aria-label="3D point cloud from five simulated cameras. Use the arrow keys to turn it."></canvas>
+  <p id="status" class="note" role="status"></p>
+  <figcaption>Five simulated cameras scan the same head in a layout like the real system, but each has the wrong position and angle, so the surfaces do not meet. Press the button: simulated annealing runs in your browser and corrects all five from the calibration object alone. Drag to turn the model. All shapes and numbers in this demo are synthetic; it corrects only where each camera is and points, a simpler problem than the published method.</figcaption>
+</figure>
+<h2 class="real">Results from the real system</h2>
+<dl class="results"><div><dt>Average surface error on a test object, down from 2.4 mm with factory settings</dt><dd>1.9 mm</dd></div><div><dt>Full 360° capture</dt><dd>~1 s</dd></div><div><dt>Cost of the whole system, with five Azure Kinect cameras</dt><dd>&lt; £4k</dd></div></dl>
+
+<figure class="paper"><img src="../images/scanner-fig12.jpg" width="2095" height="1075" alt="3D models of a test object with error maps, and 3D models of three spaniels’ heads"><figcaption>Top: the test object, its 3D reconstruction, and error maps with my calibration (c) and with factory settings (d). Below: 3D models of three dogs. Unmodified from <a href="https://doi.org/10.1109/ACCESS.2024.3424412">Taghipour-Gorjikolaie et al., IEEE Access, 2024</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption></figure>
+<div class="split">
+<div>
+<section><h2>Why it was hard</h2><p>The dogs were not sedated, so all cameras had to capture almost at once. Depth cameras disturb each other when they fire together, so their captures are offset by 160 microseconds.</p><p>To see the whole head with only five cameras, their views could barely overlap. The usual ways to join 3D scans rely on that overlap, so they were not an option.</p></section>
+<section><h2>Placing the cameras</h2><p>Four Azure Kinect cameras stand at 90 degrees around the dog. The fifth sits below the front camera, to see the lower jaw and neck. A Python interface controls the cameras and manages the RGB-D data. I used the system to collect more than 2,000 RGB-D images.</p><figure class="paper tall"><img src="../images/scanner-fig5.jpg" width="551" height="704" alt="Diagrams of the camera positions, and a photo of the cameras on tripods around the calibration object"><figcaption>Camera positions from above and from the side, and the real setup with the calibration object on the table. Unmodified from <a href="https://doi.org/10.1109/ACCESS.2024.3424412">Taghipour-Gorjikolaie et al., IEEE Access, 2024</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption></figure>
+</section>
+<section><h2>What did not work</h2><p>The factory calibration was not accurate enough. The standard way to improve it, the Levenberg-Marquardt algorithm, tended to get trapped in poor solutions. A genetic algorithm did better, and simulated annealing did best.</p>
+<table class="bars"><caption>Share of marker corners with a reprojection error under 3 pixels</caption>
+<tr><th scope="row">Simulated annealing</th><td><span style="--v:52%"></span>52%</td></tr>
+<tr><th scope="row">Genetic algorithm</th><td><span style="--v:43%"></span>43%</td></tr>
+<tr><th scope="row">Levenberg-Marquardt</th><td><span style="--v:26%"></span>26%</td></tr></table></section>
+<section><h2>The method</h2><p>I designed a 3D calibration object that carries 20 ArUco markers. For each camera, simulated annealing tunes 19 parameters together: lens, distortion, depth and position. A correction factor for every pixel fixes the depth readings.</p><p>The same object then tells the system how to join the five views, so it depends far less on overlap.</p></section>
+<section><h2>Limits</h2><p>The largest errors, up to 9.7 mm, were at sharp details such as the test object’s eyebrows, lips and ears. Joining the views still needed some manual work; automating it was the next step.</p></section>
+<section><h2>Publications</h2><ul class="plain"><li><a href="https://doi.org/10.1109/ACCESS.2024.3424412">A Novel Multiple Camera RGB-D Calibration Approach Using Simulated Annealing</a><small>IEEE Access, 2024. First author</small></li><li><a href="https://doi.org/10.22233/9781913859152.50.47">Cavalier King Charles Spaniel healthcare monitoring part I: Optical 3D modelling of external head presentation</a><small>BSAVA Congress Proceedings, 2023. First author</small></li><li><a href="https://openresearch.surrey.ac.uk/esploro/outputs/conferenceProceeding/Using-AI-to-detect-breeding-related-brain/99844033102346">Using AI to detect breeding-related brain and airway disorders in pedigree dogs</a><small>University of Surrey PGR/ECR Conference, 2023. Co-author</small></li></ul></section>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Postdoctoral research fellow; led hardware and software</dd></div><div><dt>Where</dt><dd>Centre for Vision, Speech and Signal Processing (CVSSP), University of Surrey</dd></div><div><dt>Tools</dt><dd>Python, Azure Kinect, ArUco markers, simulated annealing</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="researchpilot.html">Next: ResearchPilot, an assistant that must show its evidence</a></nav>
+</main>
+<script src="3d-demo.js"></script>
+</body>
+</html>

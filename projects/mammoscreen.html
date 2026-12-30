@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breast cancer detection from microwave scans | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="Models that find breast cancer and classify breast density from low-power microwave signals, taken from research to a deployed device.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/mammoscreen.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Breast cancer detection from microwave scans">
+<meta property="og:description" content="Models that find breast cancer and classify breast density from low-power microwave signals, taken from research to a deployed device.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/mammoscreen.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>Breast cancer detection from microwave scans</h1>
+<p class="meta">MammoScreen, 2023 to present</p>
+<p class="lede">Mammography uses ionising radiation and struggles with dense tissue. MammoWave scans the breast with safe, low-power signals between 1 and 9 GHz. I lead the AI work that turns those signals into a result.</p>
+<figure class="demo">
+  <div class="bench">
+    <canvas id="breast" class="breast" width="720" height="720" tabindex="0" role="img" aria-label="Image rebuilt from simulated microwave signals. Use the arrow keys to move the lesion."></canvas>
+    <div>
+      <p id="found" class="verdict"></p>
+      <p id="distance"></p>
+      <div class="panel">
+        <fieldset><legend>Breast tissue</legend>
+          <label><input type="radio" name="tissue" value="fatty"> Fatty tissue</label>
+          <label><input type="radio" name="tissue" value="dense" checked> Dense tissue</label>
+        </fieldset>
+      </div>
+      <div class="control"><label for="from">From</label><input id="from" type="range" min="1" max="9" step="0.5"><output id="fromOut" for="from"></output></div>
+      <div class="control"><label for="to">To</label><input id="to" type="range" min="1" max="9" step="0.5"><output id="toOut" for="to"></output></div>
+      <p class="actions"><button id="search" class="btn" type="button">Choose the best band</button><button id="next" class="link" type="button">New patient</button></p>
+      <p id="progress" class="note" role="status"></p>
+      <table class="cases"><caption>Lesions found in 60 new scans</caption><thead><tr><th scope="col">Tissue</th><th scope="col">Chosen band</th><th scope="col">With it</th><th scope="col">1 to 9 GHz</th></tr></thead>
+      <tbody><tr id="row-fatty"><td>Fatty</td><td>Not run</td><td></td><td></td></tr><tr id="row-dense"><td>Dense</td><td>Not run</td><td></td><td></td></tr></tbody></table>
+    </div>
+  </div>
+  <figcaption>A simulated microwave scan. The circle marks the lesion and the cross marks the brightest point in the image. Click inside the breast to move the lesion. Low frequencies travel deeper; high frequencies show finer detail but fade in dense tissue. The button picks a band on 60 simulated scans and tests it on 60 others. This is a simple 2D model with synthetic data. It says nothing about how the real device performs, and the real models classify a scan as healthy or not instead of locating a lesion.</figcaption>
+</figure>
+<h2 class="real">Results from real scans</h2>
+<dl class="results"><div><dt>Detection accuracy, on 1,024 samples</dt><dd>69.27%</dd></div><div><dt>Sensitivity</dt><dd>70.62%</dd></div><div><dt>Specificity</dt><dd>69.02%</dd></div><div><dt>Breast density accuracy, on a dataset of 1,197 samples</dt><dd>~73%</dd></div></dl>
+<p class="note">These are research results, not a clinical claim.</p>
+<div class="split">
+<div>
+<section><h2>The problem</h2><p>The data come from different hospitals and vary widely between patients. A single model has to cope with all that variety, and different frequency bands carry different information.</p></section>
+<section><h2>What I did</h2><p>I designed a three-stage framework. It clusters the scans into two groups, then trains a separate healthy / non-healthy classifier for each. As in the demo, the best frequencies are not the full range, so an optimiser chooses the preprocessing, features, classifier and frequency bands. The inputs are raw S21 measurements and images reconstructed with Huygens’ principle.</p></section>
+<section><h2>Breast density</h2><p>Dense tissue hides tumours, so density matters for screening. I led a study that fuses the magnitude and phase of the signals. Using selected sub-bands instead of the full range raised accuracy from about 70% to about 73%.</p><p>I also co-authored a follow-up, led by Alessandra Ronca, that trains a 3D CNN on raw measurements. It reached 80.1% on an independent test set of 789 measurements.</p><p>I presented our work to the MammoScreen partners in Assisi in 2025 and at the European Commission in Brussels in 2026.</p></section>
+<section><h2>From research to device</h2><p>I led the translation of this research into a model deployed on the MammoWave device in 2025. A later update added AI outputs to the reports the device generates. I continue to improve the model with industrial and clinical partners.</p></section>
+<section><h2>Publications</h2><h3>Breast cancer detection</h3><ul class="plain"><li><a href="https://doi.org/10.1109/ICMWIA67461.2026.11448538">Microwave Imaging for Breast Cancer Screening: Interim Analysis Results from MammoScreen Clinical Trials</a><small>ICMWIA, 2026. First author</small></li><li><a href="https://doi.org/10.1109/ISMICT64722.2025.11059424">Decision-Level Fusion for Enhanced Microwave Breast Cancer Detection</a><small>IEEE ISMICT, 2025. First author</small></li><li><a href="https://doi.org/10.1016/j.bspc.2024.107143">AI-based hierarchical approach for optimizing breast cancer detection using MammoWave device</a><small>Biomedical Signal Processing and Control, 2025. First author</small></li><li><a href="https://doi.org/10.1109/MeMeA60663.2024.10596878">Frequency Selection to Improve the Performance of Microwave Breast Cancer Detecting Support Vector Model by Using Genetic Algorithm</a><small>IEEE MeMeA, 2024. First author</small></li><li><a href="https://doi.org/10.1109/AP-S/INC-USNC-URSI52054.2024.10687217">Machine Learning-Based Frequency Selection to Improve Breast Cancer Detection in MammoWave Device</a><small>IEEE AP-S/URSI, 2024. First author</small></li><li><a href="https://doi.org/10.1109/ISMICT61996.2024.10738023">Microwave-based Breast Cancer Detection by using Auto Encoder-Decoder Probabilistic Neural Network</a><small>IEEE ISMICT, 2024. First author</small></li><li><a href="https://doi.org/10.1109/AP-S/INC-USNC-URSI52054.2024.10686131">MammoWave clinical trials within RadioSpin project: results obtained using microwave images’ features approaches with thresholds</a><small>IEEE AP-S/URSI, 2024. Co-author</small></li></ul><h3>Breast density</h3><ul class="plain"><li><a href="https://doi.org/10.1016/j.bspc.2026.110185">3D CNN for breast density classification in microwave imaging</a><small>Biomedical Signal Processing and Control, 2026. Co-author</small></li><li><a href="https://doi.org/10.1109/ICMWIA67461.2026.11448492">Exploiting Phase Information from Microwave Imaging for Breast Density Classification: A Deep Learning Approach</a><small>ICMWIA, 2026. First author</small></li><li><a href="https://doi.org/10.1038/s41598-025-28629-8">Breast density classification using frequency-based features in microwave imaging</a><small>Scientific Reports, 2025. First author</small></li></ul><h3>Microwave imaging for stroke</h3><ul class="plain"><li><a href="https://doi.org/10.23919/EuCAP63536.2025.10999269">Stroke Classification Via Microwave Imaging Using Huygens’ Principle Assisted by Deep Learning</a><small>EuCAP, 2025. Co-author</small></li><li><a href="https://doi.org/10.1109/JSEN.2024.3459013">Enhancing Radar-Based Stroke Detection: A Novel Approach Integrating Huygens’ Principle and Deep Learning Techniques</a><small>IEEE Sensors Journal, 2024. Co-author</small></li></ul></section>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>AI lead at London South Bank University since 2023; machine learning engineer with UBT Srl since 2024</dd></div><div><dt>Programme</dt><dd>MammoScreen, €7M, UKRI / Horizon Europe</dd></div><div><dt>Tools</dt><dd>Python, Docker, Git, GitHub Actions</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="3d-imaging.html">Next: A five-camera 3D scanner for live animals</a></nav>
+</main>
+<script src="microwave-demo.js" defer></script>
+</body>
+</html>

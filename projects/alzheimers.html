@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early signs of Alzheimer’s disease in 3D MRI | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="Comparing each brain scan with several representative brains, with an interactive demo of how the representatives are chosen.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/alzheimers.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Early signs of Alzheimer’s disease in 3D MRI">
+<meta property="og:description" content="Comparing each brain scan with several representative brains, with an interactive demo of how the representatives are chosen.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/alzheimers.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>Early signs of Alzheimer’s disease in 3D MRI</h1>
+<p class="meta">Supervised research, published 2021</p>
+<p class="lede">Early changes in the brain are subtle, and healthy brains differ too. This research, which I supervised, compares each scan with several representative brains instead of one.</p>
+<figure class="demo">
+  <div class="bench">
+    <canvas id="brains" class="plainview" width="720" height="720" role="img" aria-label="Points standing for brain scans, each linked to its nearest chosen template"></canvas>
+    <div>
+      <p id="templates" class="verdict"></p>
+      <p id="gain"></p>
+      <div class="control"><label for="detail">Fewer</label><input id="detail" type="range" min="1" max="10" step="1" value="6" aria-label="Number of templates, from fewer to more"><span>More</span></div>
+      <p class="actions"><button id="next" class="btn" type="button">New group of people</button></p>
+    </div>
+  </div>
+  <figcaption>Each small dot stands for one brain scan, and similar scans are close together. Affinity propagation picks the large dots as templates, without being told how many to find. This is the method the study used to choose its 11 templates. The points here are synthetic and have two dimensions; real scans have many more.</figcaption>
+</figure>
+<h2 class="real">Results from the study</h2>
+<dl class="results"><div><dt>Alzheimer’s disease vs healthy controls</dt><dd>95%</dd></div><div><dt>Mild cognitive impairment vs healthy controls</dt><dd>92.5%</dd></div><div><dt>Alzheimer’s disease vs mild cognitive impairment</dt><dd>90%</dd></div></dl>
+
+<div class="split">
+<div>
+<section><h2>Why several templates</h2><p>Scans must be aligned to a template before they can be compared. One average brain fits nobody well, and the misfit can hide small changes. With several templates, each person is compared with a range of real variation.</p></section>
+<section><h2>Approach</h2><ol><li>Affinity propagation selects 11 representative MRI templates.</li><li>Each scan is registered to every template.</li><li>A 3D convolutional autoencoder extracts features for each template.</li><li>The features are combined, and a CNN makes the classification.</li></ol></section>
+<section><h2>The harder cases</h2><p>Mild cognitive impairment lies between healthy ageing and dementia. Separating it from Alzheimer’s disease was the hardest of the three tasks, at 90%.</p></section>
+<section><h2>My part</h2><p>I guided the feature-extraction method, the design of the experiments and the evaluation.</p></section>
+<section><h2>Publication</h2><ul class="plain"><li><a href="https://doi.org/10.1016/j.bspc.2020.102397">Deep feature extraction method based on ensemble of convolutional auto encoders: Application to Alzheimer’s disease diagnosis</a><small>Biomedical Signal Processing and Control, 2021. Corresponding author</small></li></ul></section>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Scientific supervision and methodology</dd></div><div><dt>Data</dt><dd>3D brain MRI</dd></div><div><dt>Methods</dt><dd>3D convolutional autoencoders, CNN, affinity propagation</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="data-analysis.html">Next: Data analysis, from blood cells to superconductors</a></nav>
+</main>
+<script src="demo-kit.js" defer></script>
+<script src="template-demo.js" defer></script>
+</body>
+</html>
