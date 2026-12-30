@@ -26,7 +26,7 @@
 <h1>LLMs &amp; AI Agents</h1>
 <p class="lede">I built a research assistant that runs on a local language model, calls tools, searches documents and checks its own claims. The most useful part was finding out where the checks fail.</p>
 <div class="demo"><canvas class="scene" data-scene="evidence" aria-hidden="true"></canvas></div>
-<dl class="results"><div><dt>Test answers passed by the first version’s checks</dt><dd>10 of 10</dd></div><div><dt>Newly worded unsupported claims caught later</dt><dd>0 of 8</dd></div></dl>
+<dl class="results"><div><dt>First test cases handled, after adding claim rules</dt><dd>10 of 10</dd></div><div><dt>Newly worded unsupported claims caught later</dt><dd>0 of 8</dd></div></dl>
 <section id="work">
   <h2>Projects</h2>
   <article class="project" id="researchpilot">
@@ -37,7 +37,7 @@
 </section>
 <div class="split">
 <div>
-<section><h2>Why I show the failure</h2><p>The assistant passed every case in its first test set. I then wrote new cases, and its rules missed all eight unsupported claims in them.</p><p>That result shaped the next version, which will compare each claim with the evidence instead of matching patterns of words.</p></section>
+<section><h2>Why I show the failure</h2><p>Once I had added rules for scientific claims, the assistant handled every case in its first test set, up from 7 of 10. I then wrote new cases, and its rules missed all eight unsupported claims in them.</p><p>That result shaped the next version, which will compare each claim with the evidence instead of matching patterns of words.</p></section>
 </div>
 <dl class="facts"><div><dt>Methods</dt><dd>Retrieval-augmented generation, tool calling, guardrails, adversarial evaluation</dd></div><div><dt>Tools</dt><dd>Python, Qwen3 8B, Ollama, vector embeddings, automated tests</dd></div></dl>
 </div>

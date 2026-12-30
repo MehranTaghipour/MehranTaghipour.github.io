@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBT Srl | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="Turning breast imaging research into tested software on the MammoWave device.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/ubt.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UBT Srl">
+<meta property="og:description" content="Turning breast imaging research into tested software on the MammoWave device.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/ubt.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>UBT Srl</h1>
+<p class="meta">Machine Learning Engineer, through my post at London South Bank University, 2024 to present</p>
+<p class="lede">UBT makes MammoWave, a breast scanner that uses low-power microwaves instead of X-rays. I turn our research into models and software that can run on it.</p>
+<dl class="results"><div><dt>First model deployed on the device</dt><dd>2025</dd></div><div><dt>Optimisers in one web interface</dt><dd>3</dd></div><div><dt>Automated tests in the rebuilt model code</dt><dd>200+</dd></div></dl>
+<h2 class="real">How the model reads a scan</h2>
+<figure class="netfig"><div class="scroll"><svg class="net" width="960" height="230" viewBox="0 0 960 230" role="img" aria-label="Microwave signals are normalised, frequency bands are chosen and features are extracted. A first classifier sends each scan to one of two specialist classifiers, which decide between healthy and not healthy."><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><rect class="soft" x="4" y="70" width="86" height="70" rx="5"/><path class="line thin" d="M14 86q8.25-12 16.5 0t16.5 0 16.5 0 16.5 0"/><path class="line thin" d="M14 105q8.25-12 16.5 0t16.5 0 16.5 0 16.5 0"/><path class="line thin" d="M14 124q8.25-12 16.5 0t16.5 0 16.5 0 16.5 0"/><text class="nm" x="47" y="159" text-anchor="middle">Microwave</text><text class="nm" x="47" y="176" text-anchor="middle">signals</text><path class="arrow" fill="none" marker-end="url(#a)" d="M94 105H120"/><rect class="nc" x="124" y="75" width="116" height="60" rx="5"/><text class="in" x="182.0" y="110" text-anchor="middle">Normalise</text><text x="182.0" y="154" text-anchor="middle">one common scale</text><path class="arrow" fill="none" marker-end="url(#a)" d="M244 105H270"/><rect class="nc" x="274" y="75" width="116" height="60" rx="5"/><text class="in" x="332.0" y="110" text-anchor="middle">Choose bands</text><text x="332.0" y="154" text-anchor="middle">useful frequencies</text><path class="arrow" fill="none" marker-end="url(#a)" d="M394 105H420"/><rect class="nc" x="424" y="75" width="116" height="60" rx="5"/><text class="in" x="482.0" y="101" text-anchor="middle">Extract</text><text class="in" x="482.0" y="119" text-anchor="middle">features</text><text x="482.0" y="154" text-anchor="middle">numbers per scan</text><path class="arrow" fill="none" marker-end="url(#a)" d="M544 105H570"/><rect class="na" x="574" y="75" width="116" height="60" rx="5"/><text class="in" x="632.0" y="110" text-anchor="middle">Router</text><text x="632.0" y="154" text-anchor="middle">which group?</text><path class="arrow" fill="none" marker-end="url(#a)" d="M694 95C714 95 708 45 728 45"/><path class="arrow" fill="none" marker-end="url(#a)" d="M694 115C714 115 708 165 728 165"/><rect class="nc" x="732" y="17" width="104" height="56" rx="5"/><text class="in" x="784.0" y="50" text-anchor="middle">Specialist 1</text><rect class="nc" x="732" y="137" width="104" height="56" rx="5"/><text class="in" x="784.0" y="170" text-anchor="middle">Specialist 2</text><path class="arrow" fill="none" marker-end="url(#a)" d="M840 45C858 45 850 97 868 97"/><path class="arrow" fill="none" marker-end="url(#a)" d="M840 165C858 165 850 113 868 113"/><rect class="no" x="872" y="77" width="84" height="56" rx="5"/><text class="in" x="914.0" y="101" text-anchor="middle">Healthy</text><text class="in" x="914.0" y="119" text-anchor="middle">or not</text></svg></div><figcaption>The hierarchical approach from <a href="https://doi.org/10.1016/j.bspc.2024.107143">our 2025 paper</a>. Scans differ widely, so a first classifier sends each one to the specialist trained on similar scans. The signals are a drawing.</figcaption></figure>
+<section id="work">
+  <h2>Projects</h2>
+  <article class="project">
+    <div class="head"><h3><a href="mammoscreen.html">AI on the MammoWave device</a></h3><p class="meta">2024 to present</p></div>
+    <p>I led the work that took our research model onto the scanner, with UBT’s engineers. A later update added AI outputs to the reports it generates.</p>
+  </article>
+  <article class="project">
+    <div class="head"><h3>Rebuilding the model as software</h3><p class="meta">Private code, 2026</p></div>
+    <p>I am rebuilding the published method as a Python package. Each step can be tested and replaced on its own, and features are stored so that experiments do not repeat the same calculations. Patients are kept separate between training and testing. A FastAPI service runs the model in Docker. This is a research version, separate from the model on the device.</p>
+  </article>
+  <article class="project">
+    <div class="head"><h3><a href="ml-optimisation.html">A platform for optimising ML experiments</a></h3><p class="meta">Private code, 2024 to present</p></div>
+    <p>One web page to set up, follow, stop and resume the search for better models. Candidates are tested on scanning units left out of training, which is closer to real use.</p>
+  </article>
+</section>
+<p class="note">The source code, patient data and unpublished results belong to the project and are not public.</p>
+<div class="cols">
+<div><h3>Models</h3><p>Signal processing, feature extraction, hierarchical classification, validation by patient and by scanning unit.</p></div>
+<div><h3>Optimisation</h3><p>Genetic algorithms, Optuna TPE and simulated annealing.</p></div>
+<div><h3>Engineering</h3><p>Python, scikit-learn, XGBoost, FastAPI, Docker, Pytest, Git and GitHub Actions.</p></div>
+</div>
+<nav class="pager" aria-label="Career"><a href="../index.html#skills">All skills</a><a href="mammoscreen.html">Next: Breast cancer detection from microwave scans</a></nav>
+</main>
+</body>
+</html>
