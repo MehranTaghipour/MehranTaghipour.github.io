@@ -20,29 +20,33 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="name" href="#main">Mehran Taghipour-Gorjikolaie</a>
-  <nav aria-label="Main">
-    <a href="#skills">Skills</a><a href="publications.html">Publications</a><a href="about.html">About</a><a href="#contact">Contact</a>
-  </nav>
-</header>
+<header class="top"><div>
+  <a class="name" href="#main"><i aria-hidden="true">M</i><span>Mehran Taghipour-Gorjikolaie<small>AI and ML engineer</small></span></a>
+  <nav aria-label="Main"><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="publications.html">Publications</a><a href="about.html">About</a><a class="btn" href="#contact">Contact</a></nav>
+</div></header>
 
-<main id="main">
-<section class="bio">
-  <figure class="portrait"><img src="images/mehran.jpg" width="880" height="1100" alt="Portrait of Mehran Taghipour-Gorjikolaie"></figure>
+<main id="main" class="home">
+<section class="intro hero2">
   <div>
+    <p class="eyebrow tag">Machine learning engineer and researcher</p>
     <h1>Mehran <span>Taghipour-Gorjikolaie</span></h1>
-    <p class="role">Machine learning engineer and researcher, London</p>
-    <p>I build machine learning that reads medical images and signals. At London South Bank University I lead the AI work on MammoScreen, a €7M programme that looks for breast cancer with low-power microwaves instead of X-rays. I work with UBT Srl, the company behind the scanner, to take the models from research to the real device.</p>
-    <p>I started in industry, designing the electronics for automatic doors. After my PhD I spent five years as a lecturer at the University of Birjand, teaching and supervising research. In 2021 I joined the University of Surrey, where I built a five-camera 3D scanner for live animals.</p>
-    <p class="actions"><a class="btn" href="#skills">Explore my skills</a><a href="about.html">More about me</a></p>
+    <p class="lede">I build machine learning that reads medical images and signals, and take it <b>from research to real devices</b>. My work covers breast cancer screening, computer vision, 3D imaging and the engineering that makes models usable.</p>
+    <p class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#projects">See my projects</a></p>
+    <p class="links"><a href="https://github.com/MehranTaghipour">GitHub</a><a href="https://www.linkedin.com/in/mehran-taghipourgorjikolaie/">LinkedIn</a><a href="https://scholar.google.com/citations?user=rgMu4GQAAAAJ">Google Scholar</a></p>
   </div>
+  <img class="round" src="images/mehran.jpg" width="880" height="1100" alt="Portrait of Mehran Taghipour-Gorjikolaie">
 </section>
-
-<section class="work" id="skills">
-  <h2>What I can do</h2>
-  <p>Choose a skill to see the projects behind it.</p>
-  <ol class="paths">
+<section class="part" id="about">
+<p class="eyebrow">01 — About</p>
+<h2>Who I am</h2>
+<div class="who"><div><p>At London South Bank University I lead the AI work on MammoScreen, a €7M programme that looks for breast cancer with low-power microwaves instead of X-rays. I work with UBT Srl, the company behind the scanner, to take the models from research to the real device.</p><p>I started in industry, designing the electronics for automatic doors. After my PhD I spent five years as a lecturer at the University of Birjand, teaching and supervising research. In 2021 I joined the University of Surrey, where I built a five-camera 3D scanner for live animals.</p><p><a href="about.html">More about me</a></p></div>
+<div class="kit"><h3>Machine learning</h3><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>Optuna</li></ul><h3>Vision and signals</h3><ul class="chips"><li>Medical imaging</li><li>OpenCV</li><li>3D imaging</li><li>Signal processing</li></ul><h3>Engineering</h3><ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li><li>GitHub Actions</li><li>AWS</li></ul></div></div>
+</section>
+<section class="part" id="skills">
+<p class="eyebrow">02 — Skills</p>
+<h2>What I can do</h2>
+<p class="sub-lede">Choose a skill to see the projects behind it.</p>
+<ol class="paths">
     <li class="path on">
       <canvas data-scene="waves" aria-hidden="true"></canvas>
       <div class="title"><h3><a href="skills/medical-imaging.html">Medical Imaging AI</a></h3><span>3 projects</span></div>
@@ -75,13 +79,47 @@
     </li>
   </ol>
 </section>
-
-<section id="contact" class="contact">
-  <h2>Contact</h2>
-  <p>I am happy to talk about medical imaging, computer vision, collaborations and teaching. Based in London.</p>
-  <p class="actions"><a class="btn" href="https://www.linkedin.com/in/mehran-taghipourgorjikolaie/">Message me on LinkedIn</a><a href="https://github.com/MehranTaghipour">GitHub</a><a href="https://scholar.google.com/citations?user=rgMu4GQAAAAJ">Google Scholar</a></p>
+<section class="part" id="projects">
+<p class="eyebrow">03 — Selected work</p>
+<h2>Case studies</h2>
+<article class="study"><div><p class="eyebrow">MammoScreen · 2023 to present</p><h3><a href="projects/mammoscreen.html">Breast cancer detection from microwave scans</a></h3><p>A €7M programme that looks for breast cancer with low-power microwaves. I lead the AI work, from raw signals to models tested on data from several hospitals.</p><ul class="chips"><li>Signal processing</li><li>Hierarchical models</li><li>Genetic algorithms</li></ul></div><p class="figure"><b>69.3%</b>detection accuracy on 1,024 samples</p></article>
+<article class="study"><div><p class="eyebrow">UBT Srl · 2024 to present</p><h3><a href="projects/ubt.html">From a research model to a medical device</a></h3><p>I led the move of our research into a model on the MammoWave scanner. I also build the software around it: tested packages, an API and a platform for optimising models.</p><ul class="chips"><li>Python</li><li>Docker</li><li>FastAPI</li><li>GitHub Actions</li></ul></div><p class="figure"><b>2025</b>first model on the device</p></article>
+<article class="study"><div><p class="eyebrow">University of Surrey · 2021 to 2023</p><h3><a href="projects/3d-imaging.html">A five-camera 3D scanner for live animals</a></h3><p>A portable rig that captures a dog’s head in 3D in about a second, for veterinary health research. I designed the system and its calibration method.</p><ul class="chips"><li>RGB-D cameras</li><li>3D reconstruction</li><li>Simulated annealing</li></ul></div><p class="figure"><b>1.9 mm</b>average surface error</p></article>
+<article class="study"><div><p class="eyebrow">University of Birjand · 2020 to 2022</p><h3><a href="projects/pharmacy.html">Counting medicines with computer vision</a></h3><p>A system that identifies and counts products on pharmacy shelves from photographs, tested in a working pharmacy.</p><ul class="chips"><li>Faster R-CNN</li><li>Object detection</li><li>Own dataset</li></ul></div><p class="figure"><b>98.8%</b>product identification accuracy</p></article>
+</section>
+<section class="part" id="more">
+<p class="eyebrow">04 — More projects</p>
+<h2>Research, software and industry</h2>
+<div class="cards">
+<article class="card"><div class="shot"><img src="images/mni-slice.jpg" width="151" height="187" loading="lazy" alt=""></div><div class="body"><p class="eyebrow">Published 2021</p><h3><a href="projects/alzheimers.html">Early signs of Alzheimer’s disease in 3D MRI</a></h3><p>An ensemble of 3D autoencoders that turns a brain scan into an image feature.</p><ul class="chips"><li>3D MRI</li><li>Autoencoders</li><li>CNN</li></ul><p class="go" aria-hidden="true">Explore a brain in 3D</p></div></article>
+<article class="card"><div class="shot"><svg viewBox="0 0 240 130" aria-hidden="true"><rect class="un" x="27" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="44" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="61" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="78" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="95" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="112" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="129" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="146" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="163" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="180" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="197" y="14" width="13" height="13" rx="2.5"/><rect class="un" x="27" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="44" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="61" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="78" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="95" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="112" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="129" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="146" y="31" width="13" height="13" rx="2.5"/><rect class="mi" x="163" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="180" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="197" y="31" width="13" height="13" rx="2.5"/><rect class="un" x="27" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="44" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="61" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="78" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="95" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="112" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="129" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="146" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="163" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="180" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="197" y="48" width="13" height="13" rx="2.5"/><rect class="un" x="27" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="44" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="61" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="78" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="95" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="112" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="129" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="146" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="163" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="180" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="197" y="65" width="13" height="13" rx="2.5"/><rect class="un" x="27" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="44" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="61" y="82" width="13" height="13" rx="2.5"/><rect class="mi" x="78" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="95" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="112" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="129" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="146" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="163" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="180" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="197" y="82" width="13" height="13" rx="2.5"/><rect class="un" x="27" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="44" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="61" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="78" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="95" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="112" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="129" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="146" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="163" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="180" y="99" width="13" height="13" rx="2.5"/><rect class="un" x="197" y="99" width="13" height="13" rx="2.5"/></svg></div><div class="body"><p class="eyebrow">Public code · 2026</p><h3><a href="projects/clinical-ml.html">Clinical ML prediction service</a></h3><p>A simple model as a tested web service with a database, deployed to AWS.</p><ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li><li>AWS</li></ul><p class="go" aria-hidden="true">Try the live demo</p></div></article>
+<article class="card"><div class="shot"><canvas class="view" data-scene="evidence" aria-hidden="true"></canvas></div><div class="body"><p class="eyebrow">Independent project · 2026</p><h3><a href="projects/researchpilot.html">ResearchPilot, an assistant that must show its evidence</a></h3><p>A local AI research assistant that checks its claims, and what I learned when new tests broke it.</p><ul class="chips"><li>LLM agents</li><li>RAG</li><li>Guardrails</li></ul><p class="go" aria-hidden="true">Try the live demo</p></div></article>
+<article class="card"><div class="shot"><svg viewBox="0 0 240 130" aria-hidden="true"><g class="ln"><ellipse cx="120" cy="65" rx="38" ry="48"/><path d="M96 48l16 5M144 48l-16 5M120 58v14M105 92q15-12 30 0"/></g><g class="pt"><circle cx="106" cy="60" r="3.5"/><circle cx="134" cy="60" r="3.5"/></g><g class="bx"><rect x="90" y="40" width="60" height="28" rx="4"/><rect x="98" y="80" width="44" height="20" rx="4"/></g></svg></div><div class="body"><p class="eyebrow">Published 2025</p><h3><a href="projects/facial-expression.html">Reading a driver’s facial expression</a></h3><p>A small attention network that works even when part of the face is hidden.</p><ul class="chips"><li>Attention</li><li>CNN</li></ul><p class="go" aria-hidden="true">See the network</p></div></article>
+<article class="card"><div class="shot"><svg viewBox="0 0 240 130" aria-hidden="true"><path class="ln" d="M94 122V78L78 62q-4-8 4-9l14 11V26q5-8 10 0v28V16q5-8 10 0v38V20q5-8 10 0v36V32q5-8 10 0v52l-6 38"/><path class="ln thin" d="M100 80q18-12 32-6M98 92q18 2 32-10M104 110q-2-16 14-26"/><rect class="bx" x="95" y="68" width="42" height="42" rx="4"/></svg></div><div class="body"><p class="eyebrow">PhD supervision · 2016 to 2018</p><h3><a href="projects/palmprint.html">Recognising people from palmprints</a></h3><p>Deep learning that finds and verifies a palmprint, including from phone images.</p><ul class="chips"><li>Biometrics</li><li>Transfer learning</li></ul><p class="go" aria-hidden="true">See the two models</p></div></article>
+<article class="card"><div class="shot"><canvas class="view" data-scene="swarm" aria-hidden="true"></canvas></div><div class="body"><p class="eyebrow">Research · 2013 to 2025</p><h3><a href="projects/data-analysis.html">Data analysis, from blood cells to superconductors</a></h3><p>Prediction and classification from measurements in biology, energy, farming and engineering.</p><ul class="chips"><li>CatBoost</li><li>Particle swarm</li></ul><p class="go" aria-hidden="true">Try the live demo</p></div></article>
+<article class="card"><div class="shot"><canvas class="view" data-scene="pipeline" aria-hidden="true"></canvas></div><div class="body"><p class="eyebrow">UBT Srl · 2024 to present</p><h3><a href="projects/ml-optimisation.html">A platform for optimising ML experiments</a></h3><p>One local web page to configure, run and resume the search for better models.</p><ul class="chips"><li>Optuna</li><li>Genetic algorithms</li></ul><p class="go" aria-hidden="true">Read more</p></div></article>
+<article class="card"><div class="shot"><canvas class="view" data-scene="door" aria-hidden="true"></canvas></div><div class="body"><p class="eyebrow">Industry · 2011 to 2016</p><h3><a href="projects/industry.html">Automatic door systems</a></h3><p>Leading R&amp;D from electronic prototypes to products used at industrial sites.</p><ul class="chips"><li>Electronics</li><li>Product development</li></ul><p class="go" aria-hidden="true">Open the door</p></div></article>
+</div>
+</section>
+<section class="part" id="career">
+<p class="eyebrow">05 — Experience</p>
+<h2>Career</h2>
+<ol class="line"><li><span>2024 to present</span><div><a href="projects/ubt.html"><b>Machine Learning Engineer</b></a>, with UBT Srl, through my post at London South Bank University</div></li><li><span>2023 to present</span><div><a href="projects/mammoscreen.html"><b>Senior Researcher, AI Lead for MammoScreen</b></a>, London South Bank University</div></li><li><span>2023</span><div><b>AI and Deep Learning Specialist</b> (honorary), Pontikos Lab, Moorfields Eye Hospital</div></li><li><span>2021 to 2023</span><div><a href="projects/3d-imaging.html"><b>Postdoctoral Research Fellow, 3D Imaging</b></a>, CVSSP, University of Surrey</div></li><li><span>2016 to 2021</span><div><a href="projects/birjand.html"><b>Lecturer (Assistant Professor), Electronic Engineering</b></a>, University of Birjand</div></li><li><span>2011 to 2016</span><div><a href="projects/industry.html"><b>Director of R&amp;D, Electronics and Automation</b></a>, Achilan Door Company</div></li></ol>
+</section>
+<section class="part" id="papers">
+<p class="eyebrow">06 — Publications</p>
+<h2>Recent papers</h2>
+<ol class="pubs"><li><span>2026</span><div><a href="https://doi.org/10.1109/ICMWIA67461.2026.11448538">Microwave Imaging for Breast Cancer Screening: Interim Analysis Results from MammoScreen Clinical Trials</a><small>International Conference on Medical Microwave Imaging Applications. First author</small></div></li><li><span>2026</span><div><a href="https://doi.org/10.1016/j.bspc.2026.110185">3D CNN for breast density classification in microwave imaging</a><small>Biomedical Signal Processing and Control. Co-author</small></div></li><li><span>2025</span><div><a href="https://doi.org/10.1038/s41598-025-28629-8">Breast density classification using frequency-based features in microwave imaging</a><small>Scientific Reports. First author</small></div></li><li><span>2025</span><div><a href="https://doi.org/10.1016/j.bspc.2024.107143">AI-based hierarchical approach for optimizing breast cancer detection using MammoWave device</a><small>Biomedical Signal Processing and Control. First author</small></div></li></ol>
+<p><a href="publications.html">More publications</a></p>
+</section>
+<section class="part" id="contact">
+<p class="eyebrow">07 — Contact</p>
+<h2>Get in touch</h2>
+<p class="sub-lede">I am happy to talk about medical imaging, computer vision, collaborations and teaching. Based in London.</p>
+<p class="actions"><a class="btn" href="https://www.linkedin.com/in/mehran-taghipourgorjikolaie/">Message me on LinkedIn</a></p>
 </section>
 </main>
+<footer class="foot"><div><span>© 2026 Mehran Taghipour-Gorjikolaie</span><span><a href="https://github.com/MehranTaghipour">GitHub</a><a href="https://www.linkedin.com/in/mehran-taghipourgorjikolaie/">LinkedIn</a><a href="https://scholar.google.com/citations?user=rgMu4GQAAAAJ">Google Scholar</a></span></div></footer>
 <script src="scenes.js"></script>
 </body>
 </html>
