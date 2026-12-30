@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counting medicines with computer vision | Mehran Taghipour-Gorjikolaie</title>
-<meta name="description" content="Finding, identifying and counting medicines on a pharmacy shelf from a photograph, with an interactive counting demo.">
+<meta name="description" content="Finding, identifying and counting medicines on a pharmacy shelf from a photograph. Tested in a working pharmacy.">
 <link rel="canonical" href="https://mehrantaghipour.github.io/projects/pharmacy.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Counting medicines with computer vision">
-<meta property="og:description" content="Finding, identifying and counting medicines on a pharmacy shelf from a photograph, with an interactive counting demo.">
+<meta property="og:description" content="Finding, identifying and counting medicines on a pharmacy shelf from a photograph. Tested in a working pharmacy.">
 <meta property="og:url" content="https://mehrantaghipour.github.io/projects/pharmacy.html">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,26 +26,24 @@
 <h1>Counting medicines with computer vision</h1>
 <p class="meta">University of Birjand, 2020 to 2022</p>
 <p class="lede">Stock control in pharmacies still relies heavily on manual work. I led a project that identifies and counts products from a photograph.</p>
-<figure class="demo">
-  <canvas id="shelf" class="plainview" width="900" height="560" role="img" aria-label="Synthetic pharmacy shelf with detection outlines drawn over the boxes"></canvas>
-  <div class="bench">
-    <div>
-      <p id="count" class="verdict"></p>
-      <p id="mistakes"></p>
-      <div class="control"><label for="confidence">Minimum confidence</label><input id="confidence" type="range" min="0.05" max="0.95" step="0.05" value="0.2"><output id="confidenceOut" for="confidence"></output></div>
-      <div class="control"><label for="overlap">Allowed overlap</label><input id="overlap" type="range" min="0.05" max="0.95" step="0.05" value="0.8"><output id="overlapOut" for="overlap"></output></div>
-      <p class="actions"><button id="next" class="btn" type="button">New shelf</button></p>
-    </div>
-    <table class="cases"><thead><tr><th scope="col">Product</th><th scope="col">On the shelf</th><th scope="col">Counted</th></tr></thead><tbody id="products"><tr><td>A</td><td></td><td></td></tr><tr><td>B</td><td></td><td></td></tr><tr><td>C</td><td></td><td></td></tr><tr><td>D</td><td></td><td></td></tr></tbody></table>
-  </div>
-  <figcaption>A detector suggests many outlines for each box, plus a few mistakes. Counting works only after weak and duplicate outlines are removed. Move the two sliders until every box is counted once. The shelf and the detections are synthetic; the filtering runs in your browser.</figcaption>
+<figure class="paper pair">
+  <img src="../images/pharmacy-site.jpg" width="678" height="572" alt="A working pharmacy with stocked shelves, a camera on a stand and a computer">
+  <img src="../images/pharmacy-software.jpg" width="669" height="591" alt="The application window: a live view of four boxes of Feroglobin, with the text Feroglobin = 4">
+  <figcaption>The camera and computer set up in a working pharmacy, and the application we built, counting four boxes of the same product. From <a href="https://doi.org/10.1155/int/8883735">Tavakoli et al., International Journal of Intelligent Systems, 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
 </figure>
-<h2 class="real">Results from the real system</h2>
+<h2 class="real">What the system sees</h2>
+<figure class="paper trio">
+  <img src="../images/pharmacy-count-1.jpg" width="446" height="424" alt="Detection result: one box of cefalexin and three ampicillin vials, four objects in total">
+  <img src="../images/pharmacy-count-2.jpg" width="506" height="426" alt="Detection result: a bottle, a tube lying on its side and a box, three different products">
+  <img src="../images/pharmacy-count-3.jpg" width="506" height="426" alt="Detection result: three multivitamin tubes and one bottle, four objects in total">
+  <figcaption>Real output from the application. It outlines each item, gives the product number and its confidence, then lists the count for each product. It copes with mixed products and items lying on their side. From the same paper.</figcaption>
+</figure>
+<h2 class="real">Results</h2>
 <dl class="results"><div><dt>Product identification accuracy</dt><dd>98.84%</dd></div><div><dt>Counting accuracy</dt><dd>98%</dd></div><div><dt>Products, each photographed from five angles in two lighting conditions</dt><dd>40</dd></div></dl>
 
 <div class="split">
 <div>
-<section><h2>The data</h2><p>There were too few suitable datasets, so we made one. We took 400 photographs of 40 products and drew a box around every item.</p><p>Rotation, blur, noise, changes of light and overlapping boxes then expanded the set to more than 6,100 images. They stand in for the conditions of a busy pharmacy.</p></section>
+<section><h2>The data</h2><p>There were too few suitable datasets, so we made one. We took 400 photographs of 40 products and drew a box around every item.</p><figure class="paper"><img src="../images/pharmacy-angles.jpg" width="1511" height="911" alt="One medicine box photographed from five angles, in bright light and in dim light"><figcaption>One product from five angles, in bright light (a) and dim light (b). From the same paper.</figcaption></figure><p>Rotation, blur, noise, changes of light and overlapping boxes then expanded the set to more than 6,100 images. They stand in for the conditions of a busy pharmacy.</p><figure class="paper tall"><img src="../images/pharmacy-augmented.jpg" width="745" height="737" alt="Twelve altered versions of photographs of the same medicine box, rotated, darkened and with added noise"><figcaption>Some of the altered training images for one product. From the same paper.</figcaption></figure></section>
 <section><h2>Approach</h2><p>The system uses Faster R-CNN with a ResNet-50 backbone to find, identify and count each product. We compared it with CNN, SVM, KNN, YOLOv5 and SSD.</p></section>
 <section><h2>In practice</h2><p>We built a Python application around the model and tried it in a real pharmacy. It can work with fixed or moving cameras.</p></section>
 <section><h2>Limits</h2><p>The images come from 40 products and 400 original photographs. A pharmacy stocks far more, so new products would need new photographs and training.</p></section>
@@ -55,7 +53,5 @@
 </div>
 <nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="facial-expression.html">Next: Reading a driver’s facial expression</a></nav>
 </main>
-<script src="demo-kit.js" defer></script>
-<script src="shelf-demo.js" defer></script>
 </body>
 </html>
