@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical ML prediction service | Mehran Taghipour-Gorjikolaie</title>
+<meta name="description" content="A machine learning model as a tested web service with a database, deployed to AWS by GitHub Actions.">
+<link rel="canonical" href="https://mehrantaghipour.github.io/projects/clinical-ml.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Clinical ML prediction service">
+<meta property="og:description" content="A machine learning model as a tested web service with a database, deployed to AWS by GitHub Actions.">
+<meta property="og:url" content="https://mehrantaghipour.github.io/projects/clinical-ml.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Mehran Taghipour-Gorjikolaie</a>
+  <nav aria-label="Main">
+    <a href="../index.html#skills">Skills</a><a href="../publications.html">Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="case">
+<h1>Clinical ML prediction service</h1>
+<p class="meta">Independent project, 2026. <a href="https://github.com/MehranTaghipour/clinical-ml-prediction-service">Code on GitHub</a></p>
+<p class="lede">A model in a notebook helps nobody else. I built this service to take a simple model all the way to the cloud, with tests, a database and automatic deployment.</p>
+<figure class="demo service">
+  <div class="making">
+    <div>
+      <p class="group"><b>Malignant</b><span id="malignantCount"></span></p><div class="units" id="malignant"></div>
+      <p class="group"><b>Benign</b><span id="benignCount"></span></p><div class="units" id="benign"></div>
+      <p class="key"><i class="kc"></i>Model is right<i class="ka"></i>Model is wrong</p>
+    </div>
+    <div class="exchange" aria-live="polite">
+      <p><b>POST /predict</b></p><pre id="request"></pre>
+      <p><b id="status"></b></p><pre id="response"></pre>
+      <p id="says"></p>
+      <p><button id="short" class="btn" type="button">Send only 29 values</button></p>
+    </div>
+  </div>
+  <figcaption>Each square is one of the 143 test cases. Choose one to send it to the model. This is the trained model itself, running in your browser; the replies follow the format of the API, shortened. The cases come from the public <a href="https://doi.org/10.24432/C5DW2B">Breast Cancer Wisconsin (Diagnostic)</a> dataset (CC BY 4.0). This is not a diagnostic tool.</figcaption>
+</figure>
+<dl class="results"><div><dt>Accuracy on 143 test cases</dt><dd>98.6%</dd></div><div><dt>Malignant cases found, 52 of 53</dt><dd>98.1%</dd></div><div><dt>Automated tests, run on every change</dt><dd>8</dd></div></dl>
+<h2 class="real">How it is built</h2>
+<figure class="netfig"><div class="scroll"><svg class="net" width="792" height="118" viewBox="0 0 792 118" role="img" aria-label="A request passes through FastAPI, the model and the PostgreSQL database, and an answer comes back."><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><rect class="no" x="4" y="15" width="128" height="60" rx="5"/><text class="in" x="68.0" y="50" text-anchor="middle">Request</text><text x="68.0" y="94" text-anchor="middle">30 measurements</text><path class="arrow" fill="none" marker-end="url(#a)" d="M136 45H162"/><rect class="nc" x="168" y="15" width="128" height="60" rx="5"/><text class="in" x="232.0" y="50" text-anchor="middle">FastAPI</text><text x="232.0" y="94" text-anchor="middle">checks the input</text><path class="arrow" fill="none" marker-end="url(#a)" d="M300 45H326"/><rect class="nc" x="332" y="15" width="128" height="60" rx="5"/><text class="in" x="396.0" y="50" text-anchor="middle">Model</text><text x="396.0" y="94" text-anchor="middle">scikit-learn</text><path class="arrow" fill="none" marker-end="url(#a)" d="M464 45H490"/><rect class="nc" x="496" y="15" width="128" height="60" rx="5"/><text class="in" x="560.0" y="50" text-anchor="middle">PostgreSQL</text><text x="560.0" y="94" text-anchor="middle">stores the result</text><path class="arrow" fill="none" marker-end="url(#a)" d="M628 45H654"/><rect class="no" x="660" y="15" width="128" height="60" rx="5"/><text class="in" x="724.0" y="50" text-anchor="middle">Answer</text><text x="724.0" y="94" text-anchor="middle">diagnosis and</text><text x="724.0" y="110" text-anchor="middle">confidence</text></svg></div><div class="scroll"><svg class="net" width="792" height="118" viewBox="0 0 792 118" role="img" aria-label="A code change is tested, built into a Docker image, stored in Amazon ECR and run on Amazon ECS."><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><rect class="no" x="4" y="15" width="128" height="60" rx="5"/><text class="in" x="68.0" y="50" text-anchor="middle">Code change</text><text x="68.0" y="94" text-anchor="middle">pushed to GitHub</text><path class="arrow" fill="none" marker-end="url(#a)" d="M136 45H162"/><rect class="na" x="168" y="15" width="128" height="60" rx="5"/><text class="in" x="232.0" y="50" text-anchor="middle">Tests</text><text x="232.0" y="94" text-anchor="middle">Pytest</text><path class="arrow" fill="none" marker-end="url(#a)" d="M300 45H326"/><rect class="na" x="332" y="15" width="128" height="60" rx="5"/><text class="in" x="396.0" y="50" text-anchor="middle">Docker image</text><text x="396.0" y="94" text-anchor="middle">built for Linux</text><path class="arrow" fill="none" marker-end="url(#a)" d="M464 45H490"/><rect class="na" x="496" y="15" width="128" height="60" rx="5"/><text class="in" x="560.0" y="50" text-anchor="middle">Amazon ECR</text><text x="560.0" y="94" text-anchor="middle">stores the image</text><path class="arrow" fill="none" marker-end="url(#a)" d="M628 45H654"/><rect class="na" x="660" y="15" width="128" height="60" rx="5"/><text class="in" x="724.0" y="50" text-anchor="middle">Amazon ECS</text><text x="724.0" y="94" text-anchor="middle">runs the service</text></svg></div><figcaption><span class="key"><i class="kc"></i>When a request arrives<i class="ka"></i>When the code changes</span>If a test fails, nothing is deployed.</figcaption></figure>
+<div class="split">
+<div>
+<section><h2>The model is simple on purpose</h2><p>It is a logistic regression on a clean teaching dataset, so high accuracy is expected. It says nothing about how a model would do in a hospital. The work here is in the engineering around it.</p></section>
+<section><h2>Engineering choices</h2><ul class="plain"><li>The API refuses a request that does not have exactly 30 values.</li><li>Every prediction is saved with the time and the model version, so it can be traced later.</li><li>The database checks its own data and uses an account with limited rights.</li><li>GitHub signs in to AWS with a temporary identity, so no permanent key is stored.</li></ul></section>
+<section><h2>Status</h2><p>I deployed the service to AWS in October 2026 and tested it there, including the database. It is now switched off to avoid cost. The code is public, and Docker Compose runs the API and the database together on one computer.</p></section>
+</div>
+<dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>Service</dt><dd>Python, FastAPI, scikit-learn, PostgreSQL</dd></div><div><dt>Delivery</dt><dd>Docker, Pytest, GitHub Actions</dd></div><div><dt>Cloud</dt><dd>AWS: ECR, ECS Fargate, RDS, Secrets Manager, IAM</dd></div></dl>
+</div>
+<nav class="pager" aria-label="Projects"><a href="../index.html#skills">All skills</a><a href="ml-optimisation.html">Next: A platform for optimising ML experiments</a></nav>
+</main>
+<script src="demo-kit.js" defer></script>
+<script src="service-demo.js" defer></script>
+</body>
+</html>
