@@ -48,7 +48,7 @@
 <div class="split">
 <div>
 <section><h2>The model is simple on purpose</h2><p>It is a logistic regression on a clean teaching dataset, so high accuracy is expected. It says nothing about how a model would do in a hospital. The work here is in the engineering around it.</p></section>
-<section><h2>Engineering choices</h2><ul class="plain"><li>The API refuses a request that does not have exactly 30 values.</li><li>Every prediction is saved with the time and the model version, so it can be traced later.</li><li>The database checks its own data and uses an account with limited rights.</li><li>GitHub signs in to AWS with a temporary identity, so no permanent key is stored.</li></ul></section>
+<section><h2>Engineering choices</h2><ul class="plain"><li>The API refuses a request that does not have exactly 30 values.</li><li>Every prediction is saved with the time and the model version, so it can be traced later.</li><li>The database checks its own data before it stores anything.</li><li>GitHub signs in to AWS with a temporary identity, so no permanent key is stored.</li></ul></section>
 <section><h2>Status</h2><p>I deployed the service to AWS in October 2026 and tested it there, including the database. It is now switched off to avoid cost. The code is public, and Docker Compose runs the API and the database together on one computer.</p></section>
 </div>
 <dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>Service</dt><dd>Python, FastAPI, scikit-learn, PostgreSQL</dd></div><div><dt>Delivery</dt><dd>Docker, Pytest, GitHub Actions</dd></div><div><dt>Cloud</dt><dd>AWS: ECR, ECS Fargate, RDS, Secrets Manager, IAM</dd></div></dl>
